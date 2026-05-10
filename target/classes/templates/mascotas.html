@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Mascotas Disponibles - Unidos por los Animales</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: "Barlow Semi Condensed", sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+            min-height: 100vh;
+            background-image: url('/img/img-fondo.png'); 
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+        
+        .container { 
+            background: rgba(255, 255, 255, 0.95); 
+            max-width: 900px; 
+            margin: 40px auto; 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.3); 
+        }
+
+        h1 { color: #3d2707; text-align: center; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: center; border-bottom: 1px solid #ddd; }
+        th { background-color: #fbb81f; color: #3d2707; font-size: 18px; }
+        tr:hover { background-color: #fff9e6; }
+
+        .btn-adoptar {
+            display: inline-block;
+            padding: 8px 15px;
+            background-color: #3d2707;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-adoptar:hover { background-color: #fbb81f; color: #3d2707; }
+
+        .header-actions { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logout-btn {
+            padding: 8px 15px;
+            background-color: #d9534f;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+        .logout-btn:hover { background-color: #c9302c; }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-actions">
+            <div>
+                <strong>¡Bienvenidos a nuestro centro de adopción! 🐾</strong>
+            </div>
+            <a th:href="@{/logout}" class="logout-btn">Cerrar Sesión 🚪</a>
+        </div>
+
+        <h1>🐶 Mascotas esperando un hogar 🐱</h1>
+        
+        <div th:if="${mensajeExito}" class="alert-success" th:text="${mensajeExito}"></div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Especie</th>
+                    <th>Raza</th>
+                    <th>Edad</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="mascota : ${mascotas}">
+                    <td th:text="${mascota.nombre}">Nombre</td>
+                    <td th:text="${mascota.especie}">Especie</td>
+                    <td th:text="${mascota.raza}">Raza</td>
+                    <td th:text="${mascota.edad} + ' años'">Edad</td>
+                    <td>
+                        <a th:href="@{/adopcion/solicitar/{id}(id=${mascota.id})}" class="btn-adoptar">Adoptar ❤️</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
